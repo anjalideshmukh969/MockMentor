@@ -2,10 +2,6 @@ import User from "../models/user.model.js";
 import genToken from "../config/token.js";
 import bcrypt from "bcryptjs";
 
-// ─────────────────────────────────────────────────────────────
-// EXISTING — unchanged
-// ─────────────────────────────────────────────────────────────
-
 export const googleAuth = async (req, res) => {
     try {
         const { name, email } = req.body;
@@ -63,7 +59,7 @@ export const register = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             secure: false,
-            sameSite: "strict",
+            sameSite: "none",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 

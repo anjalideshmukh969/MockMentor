@@ -39,7 +39,7 @@ function Step1({ onStart }) {
             setAnalysisDone(true)
             setAnalyzing(false)
         } catch (error) {
-            console.log(error.response.data)
+            console.log("Resume Upload Error:", error.response?.data || error.message)
             setAnalyzing(false)
         }
     }
